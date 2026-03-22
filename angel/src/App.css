@@ -1,0 +1,694 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #f8f9fa; 
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+.dark-mode body {
+  background: #121212;
+}
+
+.app-container {
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+.dark-mode .app-container {
+  background-color: #121212;
+}
+
+.chill-mode { transition: background-color 0.5s ease; }
+.angry-mode { animation: shake 0.4s infinite; }
+
+/* =========================================
+   1. NATIVE ALBUM SCREEN (Front Page)
+   ========================================= */
+.album-screen {
+  width: 100%;
+  height: 100vh;
+  background-color: #ffffff;
+  overflow-y: scroll;
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+  transition: background-color 0.3s ease;
+}
+.album-screen::-webkit-scrollbar { display: none; }
+
+.dark-mode .album-screen {
+  background-color: #1e1e1e;
+}
+
+.album-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 24px 20px 24px;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.3s ease;
+}
+
+.dark-mode .album-header {
+  background-color: #1e1e1e;
+}
+
+.header-main-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.dark-mode .header-main-title {
+  color: #fff;
+}
+
+.header-icons {
+  display: flex;
+  gap: 15px;
+  color: #b0b0b0;
+  font-size: 1.5rem;
+}
+
+.album-content { padding: 0 24px 50px 24px; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 15px;
+}
+
+.section-header h2 { font-size: 1.1rem; font-weight: 700; color: #000; }
+.dark-mode .section-header h2 { color: #fff; }
+
+.see-all { font-size: 0.85rem; color: #a0a0a0; font-weight: 600; cursor: pointer; }
+
+.album-list { display: flex; flex-direction: column; gap: 16px; }
+
+.album-card {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.album-card:active { transform: scale(0.97); }
+
+.album-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.album-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.album-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+}
+
+.album-overlay h3 { color: #ffffff; font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+.album-overlay p { color: #dcdcdc; font-size: 0.8rem; font-weight: 500; }
+
+.favorite-icon {
+  position: absolute; top: 12px; right: 16px;
+  background: rgba(0,0,0,0.3); backdrop-filter: blur(4px);
+  border-radius: 50%; width: 28px; height: 28px;
+  display: flex; justify-content: center; align-items: center; font-size: 0.8rem;
+}
+
+/* =========================================
+   2. PRANK SCREEN (Glassmorphism)
+   ========================================= */
+.app-bg-pattern {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at 30% 20%, #ffc0cb 0%, transparent 40%),
+              radial-gradient(circle at 70% 80%, #ffb6c1 0%, transparent 40%),
+              linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  filter: blur(4px); z-index: 1;
+}
+
+.question-screen {
+  position: relative; width: 100%; height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+}
+
+.glass-card {
+  position: relative; z-index: 10; padding: 50px 30px; width: 85%; max-width: 400px;
+  border-radius: 30px; text-align: center;
+  background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+.dark-mode .glass-card {
+  background: rgba(30, 30, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.angry-mode .glass-card {
+  background: rgba(139, 0, 0, 0.7); border: 1px solid rgba(255, 0, 0, 0.5);
+}
+.angry-mode .question-text { color: #fff; }
+
+.question-text { font-size: 1.8rem; font-weight: 700; margin-bottom: 50px; color: #333; transition: color 0.3s ease; }
+
+.dark-mode .question-text { color: #fff; }
+
+.btn {
+  padding: 16px 40px; font-size: 1.2rem; border: none; border-radius: 50px;
+  cursor: pointer; font-weight: 600; box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+.yes-btn { background: linear-gradient(135deg, #ff4d4d, #ff1a1a); color: white; margin-bottom: 25px; }
+.no-btn { background-color: #f0f0f0; color: #555; transition: top 0.2s, left 0.2s; }
+
+/* =========================================
+   3. LOCKED SPOTIFY-STYLE VIEWER SCREEN
+   ========================================= */
+.spotify-viewer-screen {
+  position: relative;
+  width: 100%; 
+  height: 100vh;
+  overflow: hidden; /* CRITICAL: Locks the main page so it doesn't scroll! */
+}
+
+/* THE DYNAMIC BLURRED BACKGROUND */
+.dynamic-blur-bg {
+  position: absolute; 
+  top: -10%; left: -10%;
+  width: 120%; height: 120%; 
+  background-size: cover;
+  background-position: center;
+  filter: blur(5px);
+  z-index: 0;
+  transition: background-image 0.5s ease-in-out;
+}
+.dynamic-blur-bg::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.65); 
+  transition: background 0.3s ease;
+}
+
+.dark-mode .dynamic-blur-bg::after {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Blurred video background for video content */
+.blurred-video-bg {
+  position: absolute;
+  top: -10%; left: -10%;
+  width: 120%; height: 120%;
+  object-fit: cover;
+  filter: blur(8px) brightness(0.6);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --- THE FIXED CAROUSEL (Top Half) --- */
+.carousel-fixed-wrapper {
+  position: absolute; 
+  top: 0; left: 0;
+  width: 100%; 
+  height: 55vh; /* Takes up the top 55% of the screen */
+  z-index: 1;
+  padding-top: 10px;
+  transform-origin: top center;
+  transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+}
+
+/* --- THE SMOOTH DYNAMIC HEADER --- */
+.viewer-header { 
+  padding: 25px 20px 10px 20px; 
+  text-align: center; 
+  height: 70px; /* Fixed height prevents the carousel from jumping when text changes */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-dynamic-title { 
+  font-size: 1.4rem; 
+  font-weight: 800; 
+  color: #222; 
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 10px rgba(255,255,255,0.8); /* Helps it pop against the blurred background */
+  
+  /* The magic animation that makes it smooth */
+  animation: slideFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.dark-mode .header-dynamic-title {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+@keyframes slideFadeIn {
+  0% { 
+    opacity: 0; 
+    transform: translateY(8px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+.header-date { font-size: 1.5rem; font-weight: 800; color: #333; transition: color 0.3s ease; }
+
+.dark-mode .header-date { color: #fff; } 
+
+.mySwiper {
+  height: 80%;
+}
+
+.swiper-slide {
+  width: 65%; max-width: 280px; height: 100%; 
+  opacity: 0.5; 
+  transition: opacity 0.3s ease;
+}
+.swiper-slide-active { 
+  opacity: 1; 
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15); 
+  border-radius: 20px;
+}
+
+/* =========================================
+   PREMIUM CAROUSEL & CARD STYLING
+   ========================================= */
+
+/* The outer card container */
+.clean-memory-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+/* The Frosted Glass Frame around the photo */
+.media-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Dark mode adjustment for the frame */
+.dark-mode .media-frame {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* The actual Photo/Video inside the frame */
+.gallery-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Keeps it from cropping! */
+  border-radius: 15px; /* Slightly smaller than the frame for a neat border */
+  transition: transform 0.3s ease;
+}
+
+/* Elegant Typography for the Titles */
+.header-dynamic-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px; /* Tighter letter spacing looks more modern */
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+  text-shadow: 0 2px 10px rgba(255,255,255,0.5);
+}
+
+.dark-mode .header-dynamic-title {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+/* Neater text for the long messages */
+.long-message {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #444;
+  text-align: justify;
+  padding: 0 15px;
+}
+
+.dark-mode .long-message {
+  color: #e0e0e0;
+}
+
+
+/* --- THE FIXED MESSAGE BOX (Bottom Half) --- */
+.message-container-fixed {
+  text-align: justify;
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; 
+  height: 45vh; /* Locks exactly to the bottom 45% of the screen */
+  background: #ffffff;
+  border-radius: 35px 35px 0 0; 
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.08); 
+  z-index: 2;
+  overflow: hidden; /* Keeps the fade mask contained */
+  transition: background 0.3s ease, opacity 0.5s ease, transform 0.5s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.message-container-fixed.hidden {
+  opacity: 0;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+.dark-mode .message-container-fixed {
+  background: #1e1e1e;
+}
+
+/* The actual scrolling text area inside the box */
+.message-scroll-area {
+  width: 100%;
+  height: 100%;
+  padding: 35px 30px;
+  overflow-y: scroll; /* Allows only the text to scroll */
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+}
+.message-scroll-area::-webkit-scrollbar { display: none; }
+
+.message-scroll-area h3 { 
+  font-size: 1.6rem; color: #111; margin-bottom: 12px; font-weight: 800; 
+  transition: color 0.3s ease;
+}
+
+.dark-mode .message-scroll-area h3 {
+  color: #fff;
+}
+
+.long-message { 
+  font-size: 1rem; color: #555; line-height: 1.7; 
+  text-align: justify;
+  transition: color 0.3s ease;
+}
+
+.dark-mode .long-message {
+  color: #ccc;
+}
+
+.bottom-spacing { height: 80px; } /* Ensures you can scroll past the last line */
+
+/* --- THE FADE OVERFLOW MASK --- */
+.fade-bottom-mask {
+  position: absolute; 
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, #ffffff);
+  z-index: 10;
+  pointer-events: none; /* Crucial! Lets her thumb scroll through the gradient */
+  transition: background 0.3s ease;
+}
+
+.dark-mode .fade-bottom-mask {
+  background: linear-gradient(to bottom, transparent, #1e1e1e);
+}
+
+/* --- THE FADE OVERFLOW MASKS --- */
+.fade-top-mask {
+  position: absolute; 
+  top: 0; left: 0; right: 0;
+  height: 60px; /* Slightly shorter than the bottom fade usually looks best */
+  background: linear-gradient(to bottom, #ffffff 10%, transparent); /* Fades from solid white down to clear */
+  z-index: 10;
+  pointer-events: none; /* Crucial! Lets her thumb scroll through it */
+  border-radius: 35px 35px 0 0; /* Matches the curves of your white card perfectly */
+  transition: background 0.3s ease;
+}
+
+.dark-mode .fade-top-mask {
+  background: linear-gradient(to bottom, #1e1e1e 10%, transparent);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(1px, 1px) rotate(0deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+}
+
+/* Dark Mode Toggle Button */
+.dark-mode-toggle-fixed {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark-mode-toggle-fixed:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .dark-mode-toggle-fixed {
+  background: rgba(30, 30, 30, 0.9);
+  color: #fff;
+}
+
+/* Back Button */
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  width: 30px;
+  height: 30px;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #333;
+}
+
+.back-button:hover {
+  transform: scale(1.2);
+  color: #555;
+}
+
+.dark-mode .back-button {
+  color: #fff;
+}
+
+.dark-mode .back-button:hover {
+  color: #ccc;
+}
+
+/* --- EDIT MODE & MODAL STYLES --- */
+.edit-warning {
+  text-align: center;
+  color: #ff4d4d;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  animation: pulse 1.5s infinite;
+}
+
+.editing-pulse {
+  border: 2px dashed #ff4d4d;
+  opacity: 0.8;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.dark-mode .modal-content {
+  background: #1e1e1e;
+  color: #fff;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #f9f9f9;
+}
+
+.dark-mode .modal-content input {
+  background: #333;
+  border-color: #444;
+  color: #fff;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-btn { background: #333; color: #fff; }
+.dark-mode .save-btn { background: #fff; color: #333; }
+.delete-btn { background: #ff4d4d; color: #fff; }
+.cancel-btn { background: #e0e0e0; color: #333; }
+.dark-mode .cancel-btn { background: #444; color: #fff; }
+
+/* =========================================
+   0. LOGIN SCREEN
+   ========================================= */
+.login-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 50%, #fdfbfb 0%, #ebedee 100%);
+}
+
+.dark-mode .login-screen {
+  background: radial-gradient(circle at 50% 50%, #2a2a2a 0%, #121212 100%);
+}
+
+.login-card {
+  padding: 40px 30px;
+}
+
+.login-card h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.dark-mode .login-card h2 { color: #fff; }
+
+.login-card p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.dark-mode .login-card p { color: #aaa; }
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form input {
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  outline: none;
+  transition: border 0.3s;
+}
+
+.dark-mode .login-form input {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: #444;
+  color: #fff;
+}
+
+.login-form input:focus { border-color: #ff4d4d; }
+
+.login-btn {
+  margin-top: 10px;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.error-text {
+  color: #ff4d4d !important;
+  font-size: 0.85rem !important;
+  margin-bottom: 0 !important;
+  font-weight: 600;
+}
